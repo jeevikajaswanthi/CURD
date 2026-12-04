@@ -66,7 +66,7 @@ def delete(request, id):
 
 
 ## OUTPUT
-![Output](https://raw.githubusercontent.com/chandru-2609/CURD/main/Screenshot%202026-12-04%20092120.png)
+![Output](https://raw.githubusercontent.com/jeevikajaswanthi/CURD/main/Screenshot%202026-12-04%20092120.png)
 
 
 
