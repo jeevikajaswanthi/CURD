@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Management System</title>
+<style>
+body{font-family:'Segoe UI',Arial;text-align:center;background:#F1F5F9;color:#1E293B;margin:0}
+h1{color:#0F172A;margin-top:30px}
+h3{color:#334155}
+table{margin:20px auto;border-collapse:collapse;width:75%;background:white;box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+th,td{border:1px solid #E2E8F0;padding:10px;text-align:left}
+th{background:#0F172A;color:white;font-weight:600}
+input{padding:8px;margin:5px;border:1px solid #CBD5E1;border-radius:4px}
+.add-btn{background:#2563EB;color:white;border:none;padding:8px 16px;cursor:pointer;border-radius:4px;font-weight:600}
+.update-btn{background:#475569;color:white;border:none;padding:6px 12px;cursor:pointer;border-radius:4px}
+.delete-btn{background:#B91C1C;color:white;border:none;padding:6px 12px;cursor:pointer;border-radius:4px}
+</style>
+</head>
+<body>
+
+<h1>Student Management System</h1>
+
+<h3>Add Student</h3>
+<form method="POST" action="{% url 'add_student' %}">
+{% csrf_token %}
+<input type="text" name="name" placeholder="Enter Name" required>
+<input type="email" name="email" placeholder="Enter Email" required>
+<button type="submit" class="add-btn">Add Student</button>
+</form>
+
+<h3>Student Records</h3>
+<table>
+<tr><th>ID</th><th>Name</th><th>Email</th><th>Update</th><th>Delete</th></tr>
+{% for s in students %}
+<tr>
+<td>{{ s.id }}</td>
+<td>{{ s.name }}</td>
+<td>{{ s.email }}</td>
+<td>
+<form method="POST" action="{% url 'update_student' s.id %}">
+{% csrf_token %}
+<input type="text" name="name" value="{{ s.name }}" size="12">
+<input type="email" name="email" value="{{ s.email }}" size="15">
+<button type="submit" class="update-btn">Update</button>
+</form>
+</td>
+<td><a href="{% url 'delete_student' s.id %}"><button type="button" class="delete-btn">Delete</button></a></td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No students yet</td></tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
