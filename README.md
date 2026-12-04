@@ -66,7 +66,7 @@ def delete(request, id):
 
 
 ## OUTPUT
-![Alt text](<../../CURD/Screenshot 2026-12-04 092120.png>)
+![OUTPUT](Screenshot%202026-12-04%20092120.png)
 
 
 ## RESULT
