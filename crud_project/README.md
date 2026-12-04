@@ -1,5 +1,5 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
-## Date:
+## Date:4.12.2026
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -18,11 +18,55 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Student
+
+# Display all students
+def home(request):
+    students = Student.objects.all()
+    return render(request, 'studentapp/home.html', {'students': students})
+
+
+# Add a new student
+def add(request):
+    if request.method == 'POST':
+        name = request.POST['name']
+        email = request.POST['email']
+
+        Student.objects.create(name=name, email=email)
+
+        return redirect('home')
+
+    return redirect('home')
+
+
+# Update student details
+def update(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        student.name = request.POST['name']
+        student.email = request.POST['email']
+        student.save()
+
+        return redirect('home')
+
+    return redirect('home')
+
+
+# Delete student
+def delete(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        student.delete()
+
+    return redirect('home')
 
 
 
 ## OUTPUT
-
+![Alt text](<../../CURD/Screenshot 2026-12-04 092120.png>)
 
 
 ## RESULT
